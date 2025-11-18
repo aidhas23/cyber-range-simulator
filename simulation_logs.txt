@@ -1,0 +1,46 @@
+========================================================================================================================
+CYBER RANGE SIMULATOR - SECURITY EVENT LOG
+Generated: 2025-11-18 21:22:05
+Total Events: 33
+========================================================================================================================
+
+[2025-11-18 21:22:05.730] [INFO] [AUTH] USER-PC-042(10.2.0.50) → DC-01(10.3.0.10) :88 | ALLOW | User alice.smith authenticated successfully
+[2025-11-18 21:22:08.571] [INFO] [WAF] USER-PC-042(10.2.0.50) → WEB-SRV-01(10.1.0.10) :443 | ALLOW | GET /dashboard 200 OK
+[2025-11-18 21:22:10.803] [INFO] [NET] USER-PC-042(10.2.0.50) → FILE-SRV-01(10.2.0.100) :445 | ALLOW | SMB file read: \\shared\documents\report.docx
+[2025-11-18 21:22:12.078] [MEDIUM] [IDS] ATTACKER(203.0.113.50) → WEB-SRV-01(10.1.0.10) | DETECT | Vulnerability scanner detected. Probing for: CVE-2023-1234, CVE-2023-5678 | MITRE: Reconnaissance/T1595
+[2025-11-18 21:22:13.850] [CRITICAL] [WAF] ATTACKER(203.0.113.50) → WEB-SRV-01(10.1.0.10) :443 | ALERT | Remote code execution vulnerability exploited - web shell uploaded | MITRE: Initial Access/T1190
+[2025-11-18 21:22:14.740] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → WEB-SRV-01(10.1.0.10) | ALERT | Privilege escalation detected: Local kernel exploit used to gain SYSTEM/root | MITRE: Privilege Escalation/T1068
+[2025-11-18 21:22:17.204] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → FILE-SRV-01(10.2.0.100) :445 | ALERT | Lateral movement detected using SMB exploitation (EternalBlue) | MITRE: Lateral Movement/T1021.002
+[2025-11-18 21:22:17.337] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → FILE-SRV-01(10.2.0.100) :445 | ALERT | Lateral movement detected using SMB exploitation (EternalBlue) | MITRE: Lateral Movement/T1021.002
+[2025-11-18 21:22:17.973] [INFO] [NET] USER-PC-042(10.2.0.50) → FILE-SRV-01(10.2.0.100) :445 | ALLOW | SMB file read: \\shared\documents\report.docx
+[2025-11-18 21:22:20.299] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → FILE-SRV-01(10.2.0.100) :445 | ALERT | Lateral movement detected using SMB exploitation (EternalBlue) | MITRE: Lateral Movement/T1021.002
+[2025-11-18 21:22:21.679] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → WEB-SRV-01(10.1.0.10) | ALERT | Privilege escalation detected: Local kernel exploit used to gain SYSTEM/root | MITRE: Privilege Escalation/T1068
+[2025-11-18 21:22:22.499] [INFO] [AUTH] USER-PC-042(10.2.0.50) → DC-01(10.3.0.10) :88 | ALLOW | User carol.white authenticated successfully
+[2025-11-18 21:22:23.329] [INFO] [WAF] USER-PC-042(10.2.0.50) → WEB-SRV-01(10.1.0.10) :443 | ALLOW | GET /settings 200 OK
+[2025-11-18 21:22:24.227] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → FILE-SRV-01(10.2.0.100) :445 | ALERT | Lateral movement detected using SMB exploitation (EternalBlue) | MITRE: Lateral Movement/T1021.002
+[2025-11-18 21:22:27.136] [INFO] [WAF] USER-PC-042(10.2.0.50) → WEB-SRV-01(10.1.0.10) :443 | ALLOW | GET /api/data 304 OK
+[2025-11-18 21:22:27.825] [INFO] [WAF] USER-PC-042(10.2.0.50) → WEB-SRV-01(10.1.0.10) :443 | ALLOW | GET /login 200 OK
+[2025-11-18 21:22:29.235] [INFO] [NET] USER-PC-042(10.2.0.50) → FILE-SRV-01(10.2.0.100) :445 | ALLOW | SMB file read: \\shared\documents\report.docx
+[2025-11-18 21:22:30.472] [INFO] [WAF] USER-PC-042(10.2.0.50) → WEB-SRV-01(10.1.0.10) :443 | ALLOW | GET /login 304 OK
+[2025-11-18 21:22:31.840] [INFO] [NET] USER-PC-042(10.2.0.50) → MAIL-GW(10.1.0.20) :993 | ALLOW | IMAP: Received 3 new messages
+[2025-11-18 21:22:32.766] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → WEB-SRV-01(10.1.0.10) | ALERT | Privilege escalation detected: Local kernel exploit used to gain SYSTEM/root | MITRE: Privilege Escalation/T1068
+[2025-11-18 21:22:33.624] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → WEB-SRV-01(10.1.0.10) | ALERT | Privilege escalation detected: Local kernel exploit used to gain SYSTEM/root | MITRE: Privilege Escalation/T1068
+[2025-11-18 21:22:35.736] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → FILE-SRV-01(10.2.0.100) :445 | ALERT | Lateral movement detected using SMB exploitation (EternalBlue) | MITRE: Lateral Movement/T1021.002
+[2025-11-18 21:22:38.175] [CRITICAL] [MALWARE] FILE-SRV-01(10.2.0.100) → FILE-SRV-01(10.2.0.100) | ALERT | Malicious file detected: SHA256=a3b2c1d4e5f6g7h8i9j0k1l2m3n4o5p6 (Ransomware: LockBit 3.0) | MITRE: Impact/T1486
+[2025-11-18 21:22:39.489] [CRITICAL] [MALWARE] FILE-SRV-01(10.2.0.100) → FILE-SRV-01(10.2.0.100) | ALERT | Mass file encryption detected: 12,456 files encrypted (.locked extension)
+[2025-11-18 21:22:41.504] [INFO] [NET] USER-PC-042(10.2.0.50) → FILE-SRV-01(10.2.0.100) :445 | ALLOW | SMB file read: \\shared\documents\report.docx
+[2025-11-18 21:22:42.979] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → WEB-SRV-01(10.1.0.10) | ALERT | Privilege escalation detected: Local kernel exploit used to gain SYSTEM/root | MITRE: Privilege Escalation/T1068
+[2025-11-18 21:22:44.630] [CRITICAL] [MALWARE] FILE-SRV-01(10.2.0.100) → FILE-SRV-01(10.2.0.100) | ALERT | Malicious file detected: SHA256=a3b2c1d4e5f6g7h8i9j0k1l2m3n4o5p6 (Ransomware: LockBit 3.0) | MITRE: Impact/T1486
+[2025-11-18 21:22:45.691] [CRITICAL] [MALWARE] FILE-SRV-01(10.2.0.100) → FILE-SRV-01(10.2.0.100) | ALERT | Mass file encryption detected: 12,456 files encrypted (.locked extension)
+[2025-11-18 21:22:47.645] [INFO] [AUTH] USER-PC-042(10.2.0.50) → DC-01(10.3.0.10) :88 | ALLOW | User alice.smith authenticated successfully
+[2025-11-18 21:22:49.955] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → WEB-SRV-01(10.1.0.10) | ALERT | Privilege escalation detected: Local kernel exploit used to gain SYSTEM/root | MITRE: Privilege Escalation/T1068
+[2025-11-18 21:22:52.465] [INFO] [WAF] USER-PC-042(10.2.0.50) → WEB-SRV-01(10.1.0.10) :443 | ALLOW | GET /dashboard 200 OK
+[2025-11-18 21:22:54.194] [HIGH] [EDR] WEB-SRV-01(10.1.0.10) → WEB-SRV-01(10.1.0.10) | ALERT | Privilege escalation detected: Local kernel exploit used to gain SYSTEM/root | MITRE: Privilege Escalation/T1068
+[2025-11-18 21:22:55.136] [INFO] [NET] USER-PC-042(10.2.0.50) → MAIL-GW(10.1.0.20) :993 | ALLOW | IMAP: Received 3 new messages
+
+========================================================================================================================
+SUMMARY STATISTICS
+========================================================================================================================
+Critical Alerts: 5
+High Alerts: 12
+Duration: 49.4 seconds

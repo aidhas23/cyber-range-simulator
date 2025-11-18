@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Range Simulator | SOC Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-gradient-1"></div>
+        <div class="bg-gradient-2"></div>
+        <div class="bg-gradient-3"></div>
+    </div>
+
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <div>
+                            <h1 class="logo-title">Cyber Range Simulator</h1>
+                            <p class="logo-subtitle">Enterprise Security Operations Center</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        <span>Live Simulation</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Alert Banner -->
+        {% if metrics.compromised_hosts > 0 %}
+        <div class="alert-banner alert-critical">
+            <div class="alert-content">
+                <div class="alert-title">CRITICAL SECURITY INCIDENT</div>
+                <div class="alert-message">
+                    {{ metrics.compromised_hosts }} host(s) compromised • 
+                    {{ metrics.critical_incidents }} critical alert(s) • 
+                    Highest risk: {{ metrics.highest_risk_host }} ({{ metrics.highest_risk_score }}/100)
+                </div>
+            </div>
+        </div>
+        {% elif stats.network_risk >= 50 %}
+        <div class="alert-banner alert-warning">
+            <div class="alert-content">
+                <div class="alert-title">ELEVATED THREAT LEVEL</div>
+                <div class="alert-message">
+                    Network risk score: {{ stats.network_risk }}/100 • 
+                    {{ metrics.attack_vectors_used }} attack vector(s) detected • 
+                    Monitor critical systems
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert-banner alert-info">
+            <div class="alert-content">
+                <div class="alert-title">NOMINAL SECURITY POSTURE</div>
+                <div class="alert-message">
+                    No critical threats detected • All systems operational • Continuous monitoring active
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-label">Network Risk</div>
+                    <div class="metric-value metric-{% if stats.network_risk >= 70 %}critical{% elif stats.network_risk >= 40 %}warning{% else %}success{% endif %}">
+                        {{ stats.network_risk }}%
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-label">Compromised Hosts</div>
+                    <div class="metric-value metric-{% if metrics.compromised_hosts > 0 %}critical{% else %}success{% endif %}">
+                        {{ metrics.compromised_hosts }}/{{ stats.total_hosts }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-label">Critical Alerts</div>
+                    <div class="metric-value metric-{% if metrics.critical_incidents > 5 %}critical{% elif metrics.critical_incidents > 0 %}warning{% else %}success{% endif %}">
+                        {{ metrics.critical_incidents }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-label">Attack Vectors</div>
+                    <div class="metric-value metric-warning">
+                        {{ metrics.attack_vectors_used }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Left Column: Network Graph -->
+            <div class="content-column content-column-main">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"> Network Attack Graph</h2>
+                        <div class="panel-legend">
+                            <span class="legend-item">
+                                <span class="legend-dot" style="background: #00E676;"></span>
+                                Safe
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot" style="background: #FFC107;"></span>
+                                At Risk
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot" style="background: #FF1744;"></span>
+                                Compromised
+                            </span>
+                        </div>
+                    </div>
+                    <div class="panel-body panel-body-graph">
+                        <iframe src="{{ url_for('static', filename='graph.html') }}" class="graph-iframe"></iframe>
+                    </div>
+                </div>
+
+                <!-- Kill Chain Progress -->
+                <div class="panel panel-compact">
+                    <div class="panel-header">
+                        <h2 class="panel-title"> MITRE ATT&CK Kill Chain</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="kill-chain">
+                            <div class="kill-chain-step {% if metrics.reconnaissance_detected %}active{% endif %}">
+                                <div class="kill-chain-number">1</div>
+                                <div class="kill-chain-label">Reconnaissance</div>
+                                {% if metrics.reconnaissance_detected %}<div class="kill-chain-status">✓</div>{% endif %}
+                            </div>
+                            <div class="kill-chain-arrow">→</div>
+                            <div class="kill-chain-step {% if metrics.initial_access_achieved %}active{% endif %}">
+                                <div class="kill-chain-number">2</div>
+                                <div class="kill-chain-label">Initial Access</div>
+                                {% if metrics.initial_access_achieved %}<div class="kill-chain-status">✓</div>{% endif %}
+                            </div>
+                            <div class="kill-chain-arrow">→</div>
+                            <div class="kill-chain-step {% if metrics.lateral_movement_detected %}active{% endif %}">
+                                <div class="kill-chain-number">3</div>
+                                <div class="kill-chain-label">Lateral Movement</div>
+                                {% if metrics.lateral_movement_detected %}<div class="kill-chain-status">✓</div>{% endif %}
+                            </div>
+                            <div class="kill-chain-arrow">→</div>
+                            <div class="kill-chain-step {% if metrics.data_exfiltration_detected %}active{% endif %}">
+                                <div class="kill-chain-number">4</div>
+                                <div class="kill-chain-label">Exfiltration</div>
+                                {% if metrics.data_exfiltration_detected %}<div class="kill-chain-status">✓</div>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Details & Logs -->
+            <div class="content-column content-column-side">
+                <!-- Zone Security -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"> Zone Security</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="zone-list">
+                            {% for zone, score in zone_scores.items() %}
+                            <div class="zone-item">
+                                <div class="zone-name">{{ zone.upper() }}</div>
+                                <div class="zone-bar">
+                                    <div class="zone-bar-fill zone-bar-{% if score >= 70 %}success{% elif score >= 40 %}warning{% else %}critical{% endif %}" 
+                                         style="width: {{ score }}%;"></div>
+                                </div>
+                                <div class="zone-score">{{ score }}%</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Host Risk Overview -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"> Host Risk Analysis</h2>
+                    </div>
+                    <div class="panel-body panel-body-scrollable">
+                        <div class="host-list">
+                            {% for host in hosts[:8] %}
+                            <div class="host-item">
+                                <div class="host-header">
+                                    <div class="host-name">
+                                        {{ host.name }}
+                                        {% if host.compromised %}<span class="host-badge badge-critical">COMPROMISED</span>{% endif %}
+                                    </div>
+                                    <div class="host-ip">{{ host.ip }}</div>
+                                </div>
+                                <div class="host-meta">
+                                    <span>{{ host.role.replace('_', ' ').title() }}</span>
+                                    <span>•</span>
+                                    <span>{{ host.zone.value.upper() }}</span>
+                                </div>
+                                <div class="risk-bar">
+                                    <div class="risk-bar-fill risk-bar-{% if host.compromised %}critical{% elif host.risk_score >= 70 %}critical{% elif host.risk_score >= 40 %}warning{% else %}success{% endif %}" 
+                                         style="width: {{ host.risk_score }}%;"></div>
+                                </div>
+                                <div class="host-risk">Risk: {{ host.risk_score }}/100</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"> Remediation Actions</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="recommendation-list">
+                            {% for rec in recommendations %}
+                            <div class="recommendation-item">
+                                {{ rec }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Timeline -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"> Recent Events</h2>
+                    </div>
+                    <div class="panel-body panel-body-scrollable">
+                        <div class="timeline">
+                            {% for time, desc, severity in timeline %}
+                            <div class="timeline-item timeline-{% if severity == 'CRITICAL' %}critical{% elif severity == 'HIGH' %}warning{% else %}info{% endif %}">
+                                <div class="timeline-time">{{ time }}</div>
+                                <div class="timeline-desc">{{ desc }}</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Width Log Panel -->
+        <div class="panel panel-logs">
+            <div class="panel-header">
+                <h2 class="panel-title"> Security Event Log (SIEM)</h2>
+                <div class="panel-stats">
+                    {{ stats.total_events }} events • {{ metrics.critical_incidents }} critical
+                </div>
+            </div>
+            <div class="panel-body panel-body-scrollable">
+                <div class="log-viewer">
+                    {% for line in logs %}
+                    <div class="log-line log-{% if '[CRITICAL]' in line %}critical{% elif '[HIGH]' in line %}high{% elif '[MEDIUM]' in line %}medium{% else %}info{% endif %}">
+                        {{ line }}
+                    </div>
+                    {% else %}
+                    <div class="log-line log-info">No events recorded.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div>Cyber Range Simulator v2.0 | Built with Python, Flask & PyVis</div>
+                <div>Advanced Threat Simulation • Multi-Phase Attack Modeling • MITRE ATT&CK Framework</div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
